@@ -8,7 +8,13 @@ toc-title: "Sumário"
 header-includes: |
   \setlength{\emergencystretch}{3em}
   \sloppy
+  \usepackage[titles]{tocloft}
+  \setlength{\cftbeforesecskip}{4pt}
+  \setlength{\cftsecnumwidth}{2em}
+  \setlength{\cftsubsecnumwidth}{2.8em}
 ---
+
+\newpage
 
 # Resumo
 
@@ -368,7 +374,7 @@ O projeto foi encerrado com as seguintes pendências, que não puderam ser resol
 
 ANTCZAK, T.; WERON, R. Point of Sale (POS) Data from a Supermarket: Transactions and Cashier Operations. *Data*, v. 4, n. 2, p. 67, 2019. DOI: 10.3390/data4020067.
 
-GENESYS – Generic and Expansible System Simulator. Disponível em: https://github.com/rlcancian/Genesys-Simulator. Acesso em: 1 dez. 2026.
+GENESYS – Generic and Expansible System Simulator. Disponível em: <https://github.com/rlcancian/Genesys-Simulator>. Acesso em: 1 dez. 2026.
 
 KELTON, W. D.; SADOWSKI, R. P.; ZUPICK, N. B. *Simulation with Arena*. 6. ed. New York: McGraw-Hill, 2015.
 

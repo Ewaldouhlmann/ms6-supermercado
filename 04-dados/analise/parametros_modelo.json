@@ -15,19 +15,19 @@
   "servico_n": 5765,
   "servico_distribuicao_escolhida": "lognormal",
   "servico_lognormal_media_s": 82.55926953635164,
-  "servico_lognormal_dp_s": 50.0911002210022,
+  "servico_lognormal_dp_s": 50.09110022100218,
   "servico_lognormal_scipy_params": [
-    0.5598549476088577,
+    0.5598549476088576,
     0.0,
     70.58358940863764
   ],
   "ks2_fev_vs_marabr": {
-    "D": 0.025023771446523874,
+    "D": 0.025023771446523853,
     "p": 0.06393845449012615,
     "media_marabr": 84.09383429672447
   },
   "ks2_fev_vs_dez": {
-    "D": 0.03435977966040815,
+    "D": 0.03435977966040817,
     "p": 0.0011626063878012324,
     "media_dez": 80.69750941210542
   },

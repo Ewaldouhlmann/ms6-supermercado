@@ -23,9 +23,9 @@
   },
   "E0_replicacoes": {
     "piloto_n": 10,
-    "Wq_media": 77.17416242446329,
-    "Wq_dp": 46.24878552104759,
-    "meia_largura_n10": 33.08438811523747,
+    "Wq_media": 77.17416242446313,
+    "Wq_dp": 46.24878552104751,
+    "meia_largura_n10": 33.08438811605488,
     "precisao_relativa_alvo": 0.1,
     "n_necessario": 184,
     "n_adotado": 184
@@ -43,14 +43,14 @@
     "dez2017": {
       "c_menos_1": 9,
       "c_min": 10,
-      "reducao_Wq_media_s": 158.63815661845973,
-      "ic95": 18.164315692369776
+      "reducao_Wq_media_s": 158.63815661845933,
+      "ic95": 18.16431569233671
     },
     "fev2019": {
       "c_menos_1": 8,
       "c_min": 9,
-      "reducao_Wq_media_s": 71.74493029245768,
-      "ic95": 7.857438929748374
+      "reducao_Wq_media_s": 71.74493029245752,
+      "ic95": 7.857438929734066
     }
   }
 }

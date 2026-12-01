@@ -205,22 +205,3 @@ print(ef.to_string(index=False))
 print(e2[["demanda", "c", "rho", "Wq", "Wq_ic95", "P_espera_gt_300", "P_espera_gt_300_ic95", "utilizacao", "atende_meta"]].to_string(index=False))
 print(e3[["variante", "c", "Wq", "Wq_ic95", "P_espera_gt_300", "atende_meta"]].to_string(index=False))
 
-# ---------------- Tabela para a comparação cruzada GenESyS x Python ----------------
-# Não sobrescreve o arquivo se ele já existir (as colunas genesys_* são preenchidas à mão pelo analista).
-cmp_path = RAIZ / "05-modelo-computacional/genesys/comparacao_genesys_python.csv"
-if not cmp_path.exists():
-    linhas = []
-    for _, r in e1.iterrows():
-        linhas.append(dict(modelo=f"E1_c{int(r.c)}_{r.demanda}.gen", python_Wq=r.Wq, python_Wq_ic95=r.Wq_ic95,
-                           python_P_espera_gt_300=r.P_espera_gt_300, python_utilizacao=r.utilizacao,
-                           genesys_Wq="", genesys_Wq_ic95="", genesys_P_espera_gt_300="", genesys_utilizacao="",
-                           ics_se_sobrepoem=""))
-    mm = [simular(Config(lam=LAM["fev2019"], c=9, servico="exponencial", media_s=MEDIA,
-                         aquecimento=3600, duracao=72000), seed=SEED_BASE + 50000 + i) for i in range(30)]
-    m, h = ic95([x.Wq_medio for x in mm])
-    linhas.append(dict(modelo="verificacao_MM9.gen", python_Wq=m, python_Wq_ic95=h,
-                       python_P_espera_gt_300=float(np.mean([x.p_espera_maior(300) for x in mm])),
-                       python_utilizacao=float(np.mean([x.utilizacao for x in mm])),
-                       genesys_Wq="", genesys_Wq_ic95="", genesys_P_espera_gt_300="", genesys_utilizacao="",
-                       ics_se_sobrepoem=""))
-    pd.DataFrame(linhas).to_csv(cmp_path, index=False, float_format="%.4f")

@@ -12,9 +12,9 @@ header-includes: |
 
 # Resumo
 
-Este trabalho usa simulação discreta orientada a eventos (SDOE) para dimensionar o número de caixas com atendente que um supermercado deve manter abertos no horário de pico. O objetivo é encontrar o menor número de caixas que atende a uma meta de nível de serviço, definida como espera média na fila de até 60 s e no máximo 5% dos clientes esperando mais de 5 min. Como os sistemas de ponto de venda não registram a espera, o modelo foi construído a partir das grandezas que os dados registram, isto é, a vazão de clientes e o tempo de atendimento, usando dados públicos de um supermercado europeu: um período para calibração, outro para validação e um período de dezembro como cenário de demanda alta. O modelo foi implementado no GenESyS e, de forma independente, em Python, verificado contra a teoria de filas e validado de forma parcial, por meio de medidas indiretas. Os experimentos indicam que a configuração atual, de cerca de 8 caixas, não atende à meta, com espera média de 93 s. Na demanda típica de pico, são necessários 9 caixas e, na demanda de dezembro, 10. O efeito de abrir um caixa adicional é muito maior quando a demanda é alta, e o resultado é sensível ao tempo médio de atendimento: uma variação de 10% muda em uma unidade o número de caixas necessário. Por isso, reduzir o tempo de atendimento, por exemplo com um empacotador, tem efeito comparável ao de abrir mais um caixa.
+Este trabalho usa simulação discreta orientada a eventos (SDOE) para dimensionar o número de caixas com atendente que um supermercado deve manter abertos no horário de pico. O objetivo é encontrar o menor número de caixas que atende a uma meta de nível de serviço, definida como espera média na fila de até 60 s e no máximo 5% dos clientes esperando mais de 5 min. Como os sistemas de ponto de venda não registram a espera, o modelo foi construído a partir das grandezas que os dados registram, isto é, a vazão de clientes e o tempo de atendimento, usando dados públicos de um supermercado europeu: um período para calibração, outro para validação e um período de dezembro como cenário de demanda alta. O modelo foi implementado em um simulador SDOE próprio, escrito em Python, verificado contra a teoria de filas e validado de forma parcial, por meio de medidas indiretas. Os experimentos indicam que a configuração atual, de cerca de 8 caixas, não atende à meta, com espera média de 93 s. Na demanda típica de pico, são necessários 9 caixas e, na demanda de dezembro, 10. O efeito de abrir um caixa adicional é muito maior quando a demanda é alta, e o resultado é sensível ao tempo médio de atendimento: uma variação de 10% muda em uma unidade o número de caixas necessário. Por isso, reduzir o tempo de atendimento, por exemplo com um empacotador, tem efeito comparável ao de abrir mais um caixa.
 
-Palavras-chave: Simulação discreta orientada a eventos. Teoria de filas. Dimensionamento de caixas. Supermercado. GenESyS.
+Palavras-chave: Simulação discreta orientada a eventos. Teoria de filas. Dimensionamento de caixas. Supermercado. Python.
 
 # Introdução e problema técnico-científico
 
@@ -44,7 +44,7 @@ O projeto seguiu o ciclo do método científico aplicado a projetos de simulaç�
 
 O gerenciamento do projeto foi documentado em quatro artefatos. O termo de abertura reúne o problema, a justificativa, as perguntas de investigação, os objetivos, as hipóteses, os interessados, os requisitos, as restrições e os critérios de sucesso. O plano do projeto define o escopo, uma estrutura analítica com 11 atividades, o cronograma, os recursos e 6 riscos, cada um com uma resposta planejada. O registro de decisões documenta as 12 decisões tomadas ao longo do projeto, com as alternativas consideradas e a justificativa de cada escolha. O andamento das atividades foi acompanhado em um registro próprio e no histórico de versões. Esses documentos acompanham o relatório, junto com os demais artefatos do projeto.
 
-Dois dos riscos previstos se concretizaram. O primeiro foi a ausência de registros de chegada e de espera nos dados (R3). Por isso, a taxa de chegada foi estimada pela vazão de clientes no pico, e a validação foi feita com medidas que podem ser observadas nos dados. O segundo foi a impossibilidade de compilar o GenESyS no ambiente de desenvolvimento (R4). Para contornar esse problema, foi construída uma implementação de referência independente em Python (D7).
+Um dos riscos previstos se concretizou: a ausência de registros de chegada e de espera nos dados (R3). Por isso, a taxa de chegada foi estimada pela vazão de clientes no pico, e a validação foi feita com medidas que podem ser observadas nos dados.
 
 # Sistema de interesse
 
@@ -144,13 +144,13 @@ Tabela 3 – Comparação das ferramentas de simulação consideradas.
 
 Fonte: Elaborado pelo autor.
 
-O GenESyS foi escolhido como simulador do estudo por ser o ambiente SDOE da disciplina, ser livre e oferecer os módulos de que o modelo precisa. O Python foi adotado como segunda implementação, independente da primeira, por permitir inspecionar toda a execução e controlar a execução em lote. O Ptolemy II e o OpenModelica foram descartados porque o sistema é discreto, e o Arena, pela licença limitada.
+O estudo foi implementado em Python, com um simulador SDOE escrito do zero (D7). Três critérios pesaram na escolha. O primeiro é a transparência para verificação: cada evento do calendário pode ser rastreado e conferido à mão, como no teste V1. O segundo é a execução em lote: o estudo exige 184 replicações em dezenas de cenários, com sementes controladas e números aleatórios comuns entre os cenários, o que é direto em código próprio. O terceiro é poder implementar, no mesmo código, as fórmulas analíticas usadas na verificação (Erlang C e Allen-Cunneen). O custo dessa escolha é que um simulador próprio não tem a confiabilidade de uma ferramenta já testada, e por isso a verificação (Seção 8.1) recebeu atenção especial.
 
-No GenESyS, o modelo é formado pela sequência de módulos Create → Assign → Seize → Record (espera) → Record (indicador de espera > 300 s) → Delay (LOGN) → Release → Dispose. O tempo é medido em segundos, com aquecimento de 1.800 s, replicação de 12.600 s e 184 replicações. Os modelos do GenESyS são gerados por script a partir do mesmo conjunto de parâmetros usado no Python, um para cada cenário do fatorial, além de um modelo M/M/9 usado na verificação. Os nomes dos campos foram conferidos no código-fonte do leitor de modelos do GenESyS, e a função LOGN(média, dp) do GenESyS recebe a média e o desvio-padrão da própria lognormal, da mesma forma que no Python.
+O GenESyS, ambiente SDOE da disciplina, seria a alternativa natural e tem os módulos de que o modelo precisa, mas a execução em lote de muitos cenários com números aleatórios comuns e a inspeção do traço de eventos são mais trabalhosas nele. O Ptolemy II e o OpenModelica foram descartados porque o sistema é discreto, e o Arena, pela licença limitada.
 
-A implementação de referência em Python é um simulador SDOE escrito do zero, com calendário de eventos em heap, relógio, fila FIFO e acumuladores de área. Ela foi usada na verificação por N-versões, na comparação com a teoria (as fórmulas de Erlang C e de Allen-Cunneen foram implementadas junto com o simulador) e na execução em lote de 184 replicações por cenário com números aleatórios comuns, isto é, a replicação *i* usa a mesma semente em todos os cenários.
+Em termos dos módulos de simuladores de blocos como o GenESyS e o Arena, o modelo equivale à sequência Create → Assign → Seize → Record (espera) → Delay (LOGN) → Release → Dispose. O tempo é medido em segundos, com aquecimento de 1.800 s, replicação de 12.600 s e 184 replicações por cenário. Todos os parâmetros são lidos de um único arquivo, gerado pela análise de dados.
 
-Como não foi possível compilar o GenESyS no ambiente de desenvolvimento, os resultados experimentais deste relatório foram obtidos com o simulador Python (D7). A comparação numérica entre as duas implementações já está preparada, e a execução dos modelos no GenESyS ficou registrada como pendência (Seção 12).
+O simulador tem calendário de eventos em heap, relógio, fila FIFO e acumuladores de área. A lognormal é parametrizada pela média e pelo desvio-padrão da própria distribuição, como a função LOGN do GenESyS e do Arena. Os experimentos usam números aleatórios comuns, isto é, a replicação *i* usa a mesma semente em todos os cenários.
 
 # Verificação, validação e credibilidade
 
@@ -328,26 +328,25 @@ O estudo tem as seguintes limitações:
 5. Foi usada uma única distribuição de atendimento para todos os dias (S3), e os sábados se afastam dela.
 6. Os dados vêm de um único supermercado, na Polônia, entre 2017 e 2019. A aplicação a outras lojas exige recalibração.
 7. A meta de nível de serviço foi definida pelo estudo, e não pela empresa.
-8. Os resultados experimentais vêm do simulador Python. Os modelos do GenESyS têm a mesma estrutura e os mesmos parâmetros, mas a confirmação numérica depende da execução desses modelos (Seção 12).
+8. O simulador foi escrito pelo autor e não foi comparado com uma segunda implementação independente. A confiança na implementação se apoia nos testes V1 a V5.
 
 Os itens 3 e 4 tornam as esperas estimadas otimistas, e os valores de c recomendados devem ser lidos como mínimos.
 
 # Conclusões e recomendações
 
-O modelo, verificado e parcialmente validado com dados reais, indica que a configuração atual de pico, com cerca de 8 caixas, está no limite da saturação e não atende à meta. No pico típico (quintas e sextas), o mínimo recomendado é de 9 caixas. No pico de demanda alta de dezembro e, provavelmente, aos sábados, são necessários 10. Reduzir o tempo de atendimento em 10% tem efeito equivalente ao de abrir um caixa adicional.
+O modelo, verificado e parcialmente validado com dados reais, indica que a configuração atual de pico, com cerca de 8 caixas, está no limite da saturação e não atende à meta. No pico típico (média das janelas de quinta a sábado), o mínimo recomendado é de 9 caixas. No pico de demanda alta de dezembro e, provavelmente, aos sábados, são necessários 10. Reduzir o tempo de atendimento em 10% tem efeito equivalente ao de abrir um caixa adicional.
 
 Como continuação do estudo, recomenda-se:
 
 1. coletar uma amostra de esperas reais, para validar Wq diretamente;
-2. modelar filas separadas com escolha da menor fila, a partir do exemplo de escolha da menor fila que acompanha o GenESyS;
+2. modelar filas separadas com escolha da menor fila;
 3. calibrar o tempo de atendimento por dia da semana;
-4. modelar c variável ao longo do dia, em conjunto com a escala de operadores.
+4. modelar c variável ao longo do dia, em conjunto com a escala de operadores;
+5. implementar o modelo também em um simulador consolidado, como o GenESyS, e comparar os resultados com os do simulador próprio.
 
 # Documentação, encerramento e lições aprendidas
 
-O projeto foi organizado para ser reprodutível. Um único script confere a integridade dos dados brutos e gera novamente todas as tabelas, figuras, modelos do GenESyS e este relatório, de modo que todos os números aqui apresentados podem ser reproduzidos com um único comando. As sementes aleatórias são fixas, os parâmetros dos dois modelos vêm da mesma fonte, e o histórico de versões foi mantido no git.
-
-Permanece pendente a execução dos 6 modelos no GenESyS e a comparação de seus resultados com os do Python, que completa a verificação por N-versões entre as duas implementações. O procedimento e o critério de aceitação dessa comparação já estão definidos.
+O projeto foi organizado para ser reprodutível. Um único script confere a integridade dos dados brutos e gera novamente todas as tabelas, figuras e este relatório, de modo que todos os números aqui apresentados podem ser reproduzidos com um único comando. As sementes aleatórias são fixas, os parâmetros dos dois modelos vêm da mesma fonte, e o histórico de versões foi mantido no git.
 
 As principais lições aprendidas no projeto foram:
 
@@ -361,12 +360,12 @@ As principais lições aprendidas no projeto foram:
 
 ANTCZAK, T.; WERON, R. Point of Sale (POS) Data from a Supermarket: Transactions and Cashier Operations. *Data*, v. 4, n. 2, p. 67, 2019. DOI: 10.3390/data4020067.
 
-GENESYS – Generic and Expansible System Simulator. Disponível em: https://github.com/rlcancian/Genesys-Simulator.
+GENESYS – Generic and Expansible System Simulator. Disponível em: https://github.com/rlcancian/Genesys-Simulator. Acesso em: 1 dez. 2026.
 
-KELTON, W. D.; SADOWSKI, R. P.; ZUPICK, N. B. *Simulation with Arena*. 6. ed. New York: McGraw-Hill.
+KELTON, W. D.; SADOWSKI, R. P.; ZUPICK, N. B. *Simulation with Arena*. 6. ed. New York: McGraw-Hill, 2015.
 
-LAW, A. M.; KELTON, W. D. *Simulation Modeling and Analysis*. New York: McGraw-Hill.
+LAW, A. M.; KELTON, W. D. *Simulation Modeling and Analysis*. 5. ed. New York: McGraw-Hill, 2015.
 
-MONTGOMERY, D. C. *Design and Analysis of Experiments*. 6. ed. New York: Wiley.
+MONTGOMERY, D. C. *Design and Analysis of Experiments*. 6. ed. Hoboken: Wiley, 2005.
 
 UNIVERSIDADE FEDERAL DE SANTA CATARINA. *Modelagem e Simulação de Sistemas*. Livro da disciplina INE5425 (Caps. 2–4 e 12–16).

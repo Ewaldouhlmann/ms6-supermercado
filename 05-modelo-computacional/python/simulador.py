@@ -1,8 +1,7 @@
 """
 Simulador discreto orientado a eventos (SDOE) da zona de caixas com atendente.
 
-Implementação de referência, independente do GenESyS, usada para:
-  - verificação cruzada (N-versões) com o modelo GenESyS;
+Simulador do estudo, usado para:
   - verificação contra resultados analíticos (M/M/c, Erlang C);
   - execução em lote dos experimentos (replicações, cenários).
 
@@ -65,7 +64,7 @@ def _gerador_servico(cfg: Config, rng: np.random.Generator):
     if cfg.servico == "deterministico":
         return lambda: cfg.media_s
     # lognormal parametrizada por média e desvio-padrão da própria lognormal
-    # (mesma parametrização de LOGN(média, dp) do GenESyS/Arena)
+    # (mesma parametrização de LOGN(média, dp) do Arena)
     s2 = math.log(1 + (cfg.dp_s / cfg.media_s) ** 2)
     mu = math.log(cfg.media_s) - s2 / 2
     sig = math.sqrt(s2)

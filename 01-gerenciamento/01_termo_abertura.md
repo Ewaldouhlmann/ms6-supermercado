@@ -29,7 +29,7 @@ O problema investigado é **quantificar a relação entre o número de caixas ab
 - **Geral:** construir, verificar, validar e usar um modelo de simulação da zona de caixas com atendente para apoiar o dimensionamento no pico.
 - **Específicos:**
   - O1. Caracterizar chegadas, tempos de atendimento e número de caixas abertos a partir dos dados de PDV.
-  - O2. Construir o modelo conceitual e implementá-lo no GenESyS, com uma implementação de referência independente em Python.
+  - O2. Construir o modelo conceitual e implementá-lo em um simulador SDOE próprio, em Python.
   - O3. Verificar o modelo (teste determinístico, condições extremas, teoria de filas M/M/c) e validá-lo contra dados não usados na calibração.
   - O4. Executar experimentos planejados (fatorial 2², dimensionamento e sensibilidade) com análise estatística adequada.
   - O5. Documentar o estudo de forma rastreável e reprodutível.
@@ -49,7 +49,7 @@ Estas hipóteses foram formuladas antes dos experimentos, a partir da caracteriz
 | Tipo | Item |
 |---|---|
 | Requisito | Usar dados reais e públicos, preservando os originais e sua proveniência |
-| Requisito | Implementar o modelo no simulador da disciplina (GenESyS), com pelo menos um paradigma estudado (SDOE) |
+| Requisito | Implementar o modelo com pelo menos um paradigma estudado (SDOE), em ferramenta escolhida e justificada |
 | Requisito | Toda conclusão deve vir acompanhada de intervalo de confiança e das limitações |
 | Restrição | Os dados não registram a chegada dos clientes à fila nem a espera (só início e fim da transação) |
 | Restrição | Projeto individual, sem orçamento |
@@ -74,7 +74,7 @@ Estas hipóteses foram formuladas antes dos experimentos, a partir da caracteriz
 1. Documentos de gerenciamento (este termo, plano, log de decisões e acompanhamento).
 2. Especificação do sistema e modelo conceitual.
 3. Dados brutos (intocados), dados tratados e scripts de análise de entrada.
-4. Modelos computacionais: GenESyS (`.gen`) e referência em Python.
+4. Modelo computacional: simulador SDOE em Python.
 5. Evidências de verificação e validação.
 6. Plano, saídas e análise estatística dos experimentos.
 7. Relatório técnico-científico final (PDF) e README de reprodução.

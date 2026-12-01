@@ -31,5 +31,3 @@ Esperas esperadas: (0, 0, 3, 3, 0). O traço gerado pelo simulador está em `V1_
 | `A2_validacao_preditiva.csv` | Validação preditiva em mar–abr/2019, estimadores v1 e v2 |
 | `figuras/` | V3 e A2 |
 | `log_execucao.txt` | Saída completa da última execução |
-
-A verificação cruzada GenESyS × Python está em `05-modelo-computacional/genesys/`.

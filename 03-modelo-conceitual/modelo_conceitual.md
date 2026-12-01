@@ -52,7 +52,7 @@ Um modelo analítico M/M/c (cadeia de Markov de nascimento e morte) seria exato 
 
 ![Diagrama de fluxo](diagrama_fluxo.png)
 
-No GenESyS (e no Arena), o fluxo corresponde a:
+Em simuladores de blocos como o GenESyS e o Arena, o fluxo corresponderia a:
 `Create → Assign(a_chegada = TNOW) → Seize(Caixas) → Record(espera) → Delay(S) → Release(Caixas) → Dispose`.
 
 ## 6. Relação entre modelo e perguntas

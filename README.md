@@ -1,7 +1,7 @@
 # MS6 — Dimensionamento de caixas com atendente no pico de um supermercado
 
 Projeto técnico-científico de modelagem e simulação, INE5425 (UFSC, 2026-2).
-**Paradigma:** simulação discreta orientada a eventos. **Simulador:** GenESyS (com implementação de referência em Python).
+**Paradigma:** simulação discreta orientada a eventos. **Simulador:** próprio, em Python (justificativa na seção 7 do relatório).
 **Dados:** registros reais de PDV de um supermercado (Antczak & Weron, 2019, doi:10.3390/data4020067, CC-BY-NC).
 
 **Relatório final:** [`08-relatorio/relatorio_final.pdf`](08-relatorio/relatorio_final.pdf)
@@ -21,7 +21,6 @@ Com a meta Wq ≤ 60 s e P(espera > 5 min) ≤ 5%, os ~8 caixas atuais não bast
   tratados/              dados preparados (CSV)
   analise/               script de análise, ajuste de distribuições, parâmetros (JSON), figuras
 05-modelo-computacional/
-  genesys/               modelos .gen (gerados por script) + comparação cruzada
   python/                simulador SDOE de referência (simulador.py)
 06-verificacao-validacao/ script V&V, evidências (CSV, figuras)
 07-experimentos/         plano, script, saídas por replicação, resumos, figuras
@@ -38,10 +37,8 @@ bash scripts/reproduzir.sh           # ~1 min; o PDF requer pandoc + xelatex
 
 Sementes fixas: os resultados são idênticos a cada execução. Todos os parâmetros dos modelos vêm de `04-dados/analise/parametros_modelo.json`.
 
-Para rodar no GenESyS: abra os arquivos em `05-modelo-computacional/genesys/` (instruções no README dessa pasta).
-
 ## Rastreabilidade
 
 - Decisões: `01-gerenciamento/03_registro_decisoes.md` (D1–D12).
-- Histórico de versões: `git log` (o repositório git está incluído no zip).
+- Histórico de versões: `git log`.
 - Ligação entre pergunta, hipótese, experimento e resultado: seções 1 e 9 do relatório.

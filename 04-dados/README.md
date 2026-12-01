@@ -32,7 +32,7 @@ Campos usados: `WorkstationGroupID` (1 = caixa com atendente), `BeginDateTime`, 
 - `tratados/janelas_pico.csv`: resumo por janela (λ, c v1/v2, E[S], utilização, fração de ociosidade).
 - `tratados/servico_calibracao.csv`, `servico_validacao.csv`, `servico_dez2017.csv`: tempos de atendimento.
 - `analise/ajuste_distribuicoes.csv`: parâmetros, KS e AIC de cada candidata.
-- `analise/parametros_modelo.json`: **fonte única dos parâmetros** usados pelos modelos Python e GenESyS.
+- `analise/parametros_modelo.json`: **fonte única dos parâmetros** usados pelo simulador.
 - `analise/figuras/`: perfil horário, histograma com ajustes, Q-Q e ECDF por período.
 
 ## Observação sobre o `TranID`

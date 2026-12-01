@@ -16,7 +16,7 @@
 | A4 | Especificação do sistema | Documento de especificação | `02-especificacao` |
 | A5 | Análise dos dados de entrada | Script, tabelas, figuras, parâmetros | `04-dados` |
 | A6 | Modelo conceitual | Documento + diagramas | `03-modelo-conceitual` |
-| A7 | Modelo computacional (GenESyS + Python) | `.gen`, `simulador.py` | `05-modelo-computacional` |
+| A7 | Modelo computacional (Python) | `simulador.py` | `05-modelo-computacional` |
 | A8 | Verificação e validação | Script, tabelas, figuras | `06-verificacao-validacao` |
 | A9 | Planejamento e execução dos experimentos | Script, saídas, figuras | `07-experimentos` |
 | A10 | Relatório final e encerramento | Relatório PDF, README, lições aprendidas | `08-relatorio` |
@@ -31,15 +31,15 @@ Projeto individual. O analista (Ewaldo) é responsável por todas as atividades.
 | Data | Atividades planejadas | Situação |
 |---|---|---|
 | Sáb 28/11 | A1, A2, A3, A4, A5, A6, início de A7 | Concluído |
-| Dom 29/11 | A7 (GenESyS e Python), A8 (verificação) | Concluído antecipadamente em 28/11 |
+| Dom 29/11 | A7 (Python), A8 (verificação) | Concluído antecipadamente em 28/11 |
 | Seg 30/11 | A8 (validação), A9 (experimentos) | Concluído antecipadamente em 28/11 |
-| Ter 01/12 | Execução dos `.gen` no GenESyS e preenchimento da comparação cruzada; revisão | Pendente (analista) |
+| Ter 01/12 | Revisão: escolha da ferramenta (D7) | Concluído |
 | Qua 02/12 | Folga | — |
 | Qui 03/12 | A10: revisão final, `.zip` e entrega até 20h (prazo 22h) | Pendente |
 
 ## 5. Recursos
 
-- **Software:** Python 3 (pandas, NumPy, SciPy, Matplotlib), GenESyS (simulador da disciplina), git, pandoc/XeLaTeX (para gerar o relatório).
+- **Software:** Python 3 (pandas, NumPy, SciPy, Matplotlib), git, pandoc/XeLaTeX (para gerar o relatório).
 - **Dados:** Antczak, T.; Weron, R. (2019). *Point of Sale (POS) Data from a Supermarket: Transactions and Cashier Operations.* Data 4(2):67. doi:10.3390/data4020067. Licença CC-BY-NC.
 - **Bibliografia:** livro do professor (Caps. 2–4, 12–16); Law & Kelton; Kelton, Sadowski & Zupick; Montgomery.
 
@@ -50,9 +50,9 @@ Projeto individual. O analista (Ewaldo) é responsável por todas as atividades.
 | R1 | Dados de campo difíceis de coletar no prazo | Alta | Alto | Usar dados públicos de PDV em vez de coleta própria | Evitado (D1) |
 | R2 | Download dos dados bloqueado no ambiente de trabalho | Média | Alto | Baixar pelo navegador e transferir o arquivo | Ocorreu; mitigado |
 | R3 | Os dados não registram chegadas nem esperas | Certa | Alto | Estimar a taxa de chegada pela vazão no pico; validar por medidas observáveis (utilização, ociosidade) | Ocorreu; tratado (D3, D6) |
-| R4 | Não conseguir executar o GenESyS no ambiente de desenvolvimento | Média | Médio | Implementação de referência independente em Python; `.gen` executado pelo analista no GenESyS | Ocorreu (D7) |
+| R4 | Ferramenta limitar a execução em lote e o controle de sementes | Média | Médio | Usar esses requisitos como critério na escolha da ferramenta | Evitado (D7) |
 | R5 | Modelo não validar | Média | Alto | Iterar o estimador e as hipóteses; documentar as limitações honestamente | Parcial (D6) |
-| R6 | Erro de implementação não detectado | Baixa | Alto | Verificação por N-versões + teoria de filas + teste determinístico | Monitorado |
+| R6 | Erro de implementação não detectado | Baixa | Alto | Teste determinístico + condições extremas + teoria de filas | Monitorado |
 
 ## 7. Acompanhamento
 

@@ -167,8 +167,8 @@ r = simular(Config(lam=330.17/3600, c=9), seed=1)
 print(r.Wq_medio, r.p_espera_maior(300), r.utilizacao)
 ```
 
-## Licença e citação dos dados
+## Dados de terceiros
 
-O código e os textos deste repositório estão sob a licença MIT (ver [`LICENSE`](LICENSE)). Os dados em `04-dados/` pertencem aos seus autores e são distribuídos sob CC BY-NC (uso não comercial, com citação):
+Os dados em `04-dados/` pertencem aos seus autores e são distribuídos sob CC BY-NC (uso não comercial, com citação):
 
 > ANTCZAK, T.; WERON, R. Point of Sale (POS) Data from a Supermarket: Transactions and Cashier Operations. *Data*, v. 4, n. 2, p. 67, 2019. DOI: [10.3390/data4020067](https://doi.org/10.3390/data4020067).

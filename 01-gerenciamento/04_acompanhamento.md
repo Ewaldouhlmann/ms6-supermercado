@@ -13,4 +13,7 @@
 | 28/11 | Relatório (1ª versão) | ✔ | |
 | 28/11 | Auditoria contra o enunciado; correções (comparação de ferramentas, matriz de rastreabilidade, descrição textual do sistema) | ✔ | |
 | 01/12 | Escolha da ferramenta consolidada: simulador próprio em Python | ✔ | D7 |
-| 03/12 | Revisão final, `.zip`, entrega | ☐ | |
+| 01/12 | Repositório publicado; README detalhado com método, resultados e reprodução | ✔ | Histórico de versões no git |
+| 01/12 | Revisão final contra o enunciado; pendências registradas no relatório (seção 12) | ✔ | 5 pendências, todas ligadas às limitações da seção 10.1 |
+| 01/12 | `.zip` de entrega gerado (inclui o histórico de versões) | ✔ | |
+| 03/12 | Entrega no Moodle | ☐ | Prazo: 22h |

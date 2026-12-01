@@ -356,6 +356,14 @@ As principais lições aprendidas no projeto foram:
 4. Perto da saturação, incertezas pequenas na entrada, como ±10% no atendimento ou o arredondamento de c, dominam o resultado. Por isso, a análise de sensibilidade deve fazer parte da resposta, e não ficar em um apêndice.
 5. A separação, desde o início, entre os dados de calibração e de validação evitou uma validação circular.
 
+O projeto foi encerrado com as seguintes pendências, que não puderam ser resolvidas com os dados e o prazo disponíveis e que limitam o alcance das conclusões:
+
+1. A espera na fila, principal saída do modelo, não foi validada diretamente, porque os dados não a registram. Resolver essa pendência exige uma coleta de campo com cronometragem de esperas no pico.
+2. A hipótese de chegadas de Poisson (H-A1) não foi testada, pois os dados não registram o instante de chegada à fila.
+3. O tempo de atendimento não foi calibrado por dia da semana. A indicação de que são necessários 10 caixas aos sábados vem da análise de sensibilidade e não foi confirmada por um cenário próprio.
+4. O simulador não foi comparado com uma segunda implementação independente, como um modelo no GenESyS. A correção da implementação se apoia nos testes V1 a V5.
+5. A meta de nível de serviço foi definida pelo estudo e não foi validada com a empresa. Uma meta diferente pode alterar o número de caixas recomendado.
+
 # Referências
 
 ANTCZAK, T.; WERON, R. Point of Sale (POS) Data from a Supermarket: Transactions and Cashier Operations. *Data*, v. 4, n. 2, p. 67, 2019. DOI: 10.3390/data4020067.

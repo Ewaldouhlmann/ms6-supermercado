@@ -1,0 +1,124 @@
+{
+  "V1_deterministico": {
+    "esperas_simuladas": [
+      0,
+      0,
+      3,
+      3,
+      0
+    ],
+    "esperadas": [
+      0.0,
+      0.0,
+      3.0,
+      3.0,
+      0.0
+    ],
+    "Lq_medio_sim": 0.06,
+    "Lq_medio_manual": 0.06,
+    "aprovado": true
+  },
+  "V2_extremos": {
+    "demanda_infima_Wq": 0.0,
+    "200_caixas_Wq": 0.0,
+    "sobrecarga_c6_rho": 1.2619592048727823,
+    "sobrecarga_Lq_por_duracao_1h_2h_3h": [
+      33.46700382334952,
+      65.05519503224761,
+      97.83597014057264
+    ],
+    "aprovado": true
+  },
+  "V3_V4_mmc": {
+    "n_comparacoes": 18,
+    "dentro_ic": 17,
+    "max_erro_relativo_abs": 1.0
+  },
+  "V5_allen_cunneen": [
+    {
+      "c": 9,
+      "Wq_sim": 20.23122005088818,
+      "ic95": 1.5804581765453107,
+      "Wq_allen_cunneen": 20.90249677497097,
+      "erro_relativo": -0.032114667032820204
+    },
+    {
+      "c": 10,
+      "Wq_sim": 7.40484472032498,
+      "ic95": 0.4518996589433013,
+      "Wq_allen_cunneen": 7.447821245817518,
+      "erro_relativo": -0.005770348679712501
+    }
+  ],
+  "A2_validacao": {
+    "v1_fatias15min": {
+      "erro_medio_utilizacao": -0.009921734309504807,
+      "erro_abs_max_utilizacao": 0.104149563637575,
+      "teste_t_pareado_utilizacao": {
+        "t": -0.4300514825757253,
+        "p": 0.685062627886376
+      },
+      "frac_ocioso_obs_media": 0.0487,
+      "frac_ocioso_sim_media": 0.15790648275980537,
+      "teste_t_pareado_frac_ocioso": {
+        "t": 3.2816549114691274,
+        "p": 0.02191443375102986
+      },
+      "frac_obs_dentro_ic_sim": 0
+    },
+    "v2_ponderado_tempo": {
+      "erro_medio_utilizacao": -0.029740682585236194,
+      "erro_abs_max_utilizacao": 0.1231415957085964,
+      "teste_t_pareado_utilizacao": {
+        "t": -1.299335219253028,
+        "p": 0.2505114204069171
+      },
+      "frac_ocioso_obs_media": 0.0487,
+      "frac_ocioso_sim_media": 0.054871410120677956,
+      "teste_t_pareado_frac_ocioso": {
+        "t": 0.24036077789854676,
+        "p": 0.8195945955721254
+      },
+      "frac_obs_dentro_ic_sim": 1
+    }
+  },
+  "A1_estabilidade_entrada": {
+    "ks2_fev_vs_marabr": {
+      "D": 0.025023771446523874,
+      "p": 0.06393845449012615,
+      "media_marabr": 84.09383429672447
+    }
+  }
+}
+ c                 medida   teorico  simulado_media  ic95_meia_largura  teorico_dentro_ic  erro_relativo
+ 9                   Wq_s 30.556525       29.373500           2.091673               True      -0.038716
+ 9            P(espera>0)  0.528617        0.523429           0.014425               True      -0.009814
+ 9                     Lq  2.802429        2.693195           0.197703               True      -0.038979
+ 9          P(espera>60s)  0.187220        0.181590           0.014397               True      -0.030074
+ 9         P(espera>200s)  0.016616        0.014620           0.003749               True      -0.120120
+ 9 Little: Lq - lambda*Wq  0.000000        0.002755           0.007184               True            NaN
+10                   Wq_s 10.887672       10.892438           0.888166               True       0.000438
+10            P(espera>0)  0.320230        0.322503           0.009335               True       0.007099
+10                     Lq  0.998541        0.998054           0.081828               True      -0.000487
+10          P(espera>60s)  0.054834        0.054747           0.007143               True      -0.001584
+10         P(espera>200s)  0.000893        0.000548           0.000672               True      -0.385654
+10 Little: Lq - lambda*Wq  0.000000       -0.000618           0.000769               True            NaN
+12                   Wq_s  1.890485        1.959727           0.185239               True       0.036627
+12            P(espera>0)  0.101400        0.104388           0.004961               True       0.029462
+12                     Lq  0.173382        0.179525           0.017208               True       0.035431
+12          P(espera>60s)  0.004059        0.004238           0.001175               True       0.044156
+12         P(espera>200s)  0.000002        0.000000           0.000000              False      -1.000000
+12 Little: Lq - lambda*Wq  0.000000       -0.000085           0.000157               True            NaN
+       estimador_c       data      dia  lambda_h  c_obs  c_modelo  util_obs  util_sim  util_ic95  frac_ocioso_obs  frac_ocioso_sim  frac_ocioso_ic95
+    v1_fatias15min 2019-03-28 Thursday  343.3333 9.0833         9    0.8364  0.871875   0.010592           0.0291         0.106390          0.013001
+    v1_fatias15min 2019-03-29   Friday  271.3333 7.4167         7    0.8410  0.844252   0.012716           0.0700         0.096628          0.014414
+    v1_fatias15min 2019-03-30 Saturday  291.0000 9.2500         9    0.8297  0.725550   0.009589           0.0745         0.286785          0.015363
+    v1_fatias15min 2019-04-04 Thursday  312.0000 8.1667         8    0.8349  0.879441   0.009973           0.0577         0.084263          0.010634
+    v1_fatias15min 2019-04-05   Friday  297.6667 7.6667         8    0.8808  0.890733   0.012706           0.0235         0.137868          0.014077
+    v1_fatias15min 2019-04-06 Saturday  303.0000 8.5833         9    0.8645  0.815919   0.010658           0.0374         0.235504          0.015850
+v2_ponderado_tempo 2019-03-28 Thursday  343.3333 7.8623         8    0.9663  0.990196   0.007922           0.0291         0.020183          0.006288
+v2_ponderado_tempo 2019-03-29   Friday  271.3333 6.4881         6    0.9614  0.919920   0.003164           0.0700         0.003777          0.002628
+v2_ponderado_tempo 2019-03-30 Saturday  291.0000 7.9838         8    0.9613  0.838158   0.012135           0.0745         0.157882          0.015265
+v2_ponderado_tempo 2019-04-04 Thursday  312.0000 7.0896         7    0.9617  0.975008   0.006644           0.0577         0.008724          0.005094
+v2_ponderado_tempo 2019-04-05   Friday  297.6667 6.8019         7    0.9927  0.999514   0.011098           0.0235         0.022594          0.009381
+v2_ponderado_tempo 2019-04-06 Saturday  303.0000 7.5780         8    0.9792  0.921360   0.012392           0.0374         0.116067          0.013946

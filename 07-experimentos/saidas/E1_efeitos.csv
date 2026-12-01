@@ -1,0 +1,10 @@
+resposta,efeito,estimativa,ic95,p_valor,significativo
+Wq,caixas (+1),-332.09,15.396,7.4854e-97,True
+Wq,demanda (fev->dez),433.62,19.761,4.3359e-98,True
+Wq,interacao caixas x demanda,-260.35,12.929,6.4299e-92,True
+P_espera_gt_300,caixas (+1),-0.35449,0.018935,9.1879e-87,True
+P_espera_gt_300,demanda (fev->dez),0.52705,0.02113,1.7924e-107,True
+P_espera_gt_300,interacao caixas x demanda,-0.29956,0.023264,6.5781e-62,True
+utilizacao,caixas (+1),-0.062896,0.0025368,4.9998e-107,True
+utilizacao,demanda (fev->dez),0.097913,0.0033464,2.1684e-119,True
+utilizacao,interacao caixas x demanda,0.04098,0.0023066,4.0887e-83,True

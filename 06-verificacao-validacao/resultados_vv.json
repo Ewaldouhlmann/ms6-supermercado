@@ -1,0 +1,92 @@
+{
+  "V1_deterministico": {
+    "esperas_simuladas": [
+      0,
+      0,
+      3,
+      3,
+      0
+    ],
+    "esperadas": [
+      0.0,
+      0.0,
+      3.0,
+      3.0,
+      0.0
+    ],
+    "Lq_medio_sim": 0.06,
+    "Lq_medio_manual": 0.06,
+    "aprovado": true
+  },
+  "V2_extremos": {
+    "demanda_infima_Wq": 0.0,
+    "200_caixas_Wq": 0.0,
+    "sobrecarga_c6_rho": 1.2619592048727823,
+    "sobrecarga_Lq_por_duracao_1h_2h_3h": [
+      33.46700382334952,
+      65.05519503224761,
+      97.83597014057264
+    ],
+    "aprovado": true
+  },
+  "V3_V4_mmc": {
+    "n_comparacoes": 18,
+    "dentro_ic": 17,
+    "max_erro_relativo_abs": 1.0
+  },
+  "V5_allen_cunneen": [
+    {
+      "c": 9,
+      "Wq_sim": 20.23122005088818,
+      "ic95": 1.5804581765453107,
+      "Wq_allen_cunneen": 20.90249677497097,
+      "erro_relativo": -0.032114667032820204
+    },
+    {
+      "c": 10,
+      "Wq_sim": 7.40484472032498,
+      "ic95": 0.4518996589433013,
+      "Wq_allen_cunneen": 7.447821245817518,
+      "erro_relativo": -0.005770348679712501
+    }
+  ],
+  "A2_validacao": {
+    "v1_fatias15min": {
+      "erro_medio_utilizacao": -0.009921734309504807,
+      "erro_abs_max_utilizacao": 0.104149563637575,
+      "teste_t_pareado_utilizacao": {
+        "t": -0.4300514825757253,
+        "p": 0.685062627886376
+      },
+      "frac_ocioso_obs_media": 0.0487,
+      "frac_ocioso_sim_media": 0.15790648275980537,
+      "teste_t_pareado_frac_ocioso": {
+        "t": 3.2816549114691274,
+        "p": 0.02191443375102986
+      },
+      "frac_obs_dentro_ic_sim": 0
+    },
+    "v2_ponderado_tempo": {
+      "erro_medio_utilizacao": -0.029740682585236194,
+      "erro_abs_max_utilizacao": 0.1231415957085964,
+      "teste_t_pareado_utilizacao": {
+        "t": -1.299335219253028,
+        "p": 0.2505114204069171
+      },
+      "frac_ocioso_obs_media": 0.0487,
+      "frac_ocioso_sim_media": 0.054871410120677956,
+      "teste_t_pareado_frac_ocioso": {
+        "t": 0.24036077789854676,
+        "p": 0.8195945955721254
+      },
+      "frac_obs_dentro_ic_sim": 1
+    }
+  },
+  "A1_estabilidade_entrada": {
+    "ks2_fev_vs_marabr": {
+      "D": 0.025023771446523874,
+      "p": 0.06393845449012615,
+      "media_marabr": 84.09383429672447
+    }
+  }
+}

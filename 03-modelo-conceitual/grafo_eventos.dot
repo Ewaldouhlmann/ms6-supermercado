@@ -1,0 +1,8 @@
+digraph E {
+  rankdir=LR; node [shape=circle, fontname="DejaVu Sans", fontsize=11, width=1.3, fixedsize=true]; edge [fontname="DejaVu Sans", fontsize=10];
+  ini [label="Início\n(t=0)"]; ch [label="CHEGADA"]; fim [label="FIM\nATENDIMENTO"];
+  ini -> ch [label="t_a ~ EXPO(1/λ)"];
+  ch -> ch [label="t_a ~ EXPO(1/λ)"];
+  ch -> fim [label="S ~ LOGN\n(se ocupados < c)"];
+  fim -> fim [label="S ~ LOGN\n(se fila > 0)"];
+}

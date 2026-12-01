@@ -1,0 +1,15 @@
+digraph G {
+  rankdir=LR; node [fontname="DejaVu Sans", fontsize=11]; edge [fontname="DejaVu Sans", fontsize=10];
+  subgraph cluster_sis { label="Fronteira do sistema: zona de caixas com atendente (pico)"; style=dashed; fontname="DejaVu Sans";
+    fila [shape=box3d, label="Fila única FIFO\n(Fila_Caixas)\nestado: nº na fila"];
+    caixas [shape=box, style="rounded,filled", fillcolor="#e8f0fe", label="c caixas idênticos\n(recurso Caixas, capacidade c)\nestado: nº ocupados\natendimento S ~ LOGN(82,56; 50,09) s"];
+    fila -> caixas [label="caixa livre"];
+  }
+  chegada [shape=ellipse, label="Clientes chegam\n(Poisson, λ)\nentrada"];
+  saida [shape=ellipse, label="Saída\n(fim do atendimento)"];
+  chegada -> fila [label="todos os caixas\nocupados"];
+  chegada -> caixas [taillabel="há caixa livre   ", labelangle=-25, labeldistance=6, style=dashed];
+  caixas -> saida;
+  medidas [shape=note, label="Saídas: Wq, P(W>300 s), Lq,\nutilização ρ, ociosidade antes do atendimento"];
+  caixas -> medidas [style=dotted, arrowhead=none];
+}

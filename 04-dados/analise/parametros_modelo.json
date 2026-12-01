@@ -1,0 +1,63 @@
+{
+  "fonte": "Antczak & Weron (2019), Data 4(2):67, doi:10.3390/data4020067, CC-BY-NC",
+  "unidade_tempo": "segundos",
+  "limiar_break_s": 60,
+  "lambda_calibracao_por_hora": 330.1666666666667,
+  "intervalo_medio_chegadas_s": 10.903584048460372,
+  "lambda_dez2017_por_hora": 391.0555555555556,
+  "intervalo_medio_chegadas_dez2017_s": 9.205853104134109,
+  "caixas_abertos_medio_calibracao": 7.707345679012346,
+  "caixas_abertos_medio_dez2017": 8.885339506172839,
+  "caixas_abertos_v1_calibracao": 8.819444444444445,
+  "gap_fechamento_s": 300,
+  "servico_media_s": 82.38352124891587,
+  "servico_dp_s": 48.55987996426792,
+  "servico_n": 5765,
+  "servico_distribuicao_escolhida": "lognormal",
+  "servico_lognormal_media_s": 82.55926953635164,
+  "servico_lognormal_dp_s": 50.0911002210022,
+  "servico_lognormal_scipy_params": [
+    0.5598549476088577,
+    0.0,
+    70.58358940863764
+  ],
+  "ks2_fev_vs_marabr": {
+    "D": 0.025023771446523874,
+    "p": 0.06393845449012615,
+    "media_marabr": 84.09383429672447
+  },
+  "ks2_fev_vs_dez": {
+    "D": 0.03435977966040815,
+    "p": 0.0011626063878012324,
+    "media_dez": 80.69750941210542
+  },
+  "limpeza": {
+    "dez2017": {
+      "total": 66863,
+      "caixas_com_atendente": 48474,
+      "em_janela_pico": 7039,
+      "descartadas_ociosidade_ou_erro": 133,
+      "usadas_tempo_servico": 6906
+    },
+    "fev2019": {
+      "total": 47066,
+      "caixas_com_atendente": 36477,
+      "em_janela_pico": 5943,
+      "descartadas_ociosidade_ou_erro": 178,
+      "usadas_tempo_servico": 5765
+    },
+    "marabr2019": {
+      "total": 49340,
+      "caixas_com_atendente": 38256,
+      "em_janela_pico": 5455,
+      "descartadas_ociosidade_ou_erro": 265,
+      "usadas_tempo_servico": 5190
+    }
+  },
+  "contagens_5min": {
+    "media": 27.51388888888889,
+    "variancia": 36.046317829457365,
+    "indice_dispersao": 1.310113520303347,
+    "n_intervalos": 216
+  }
+}

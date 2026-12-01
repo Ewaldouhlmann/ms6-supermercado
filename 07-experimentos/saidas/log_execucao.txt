@@ -1,0 +1,105 @@
+{
+  "E0_welch": {
+    "fev2019_c8": {
+      "Wq_30min": 63.58961537295188,
+      "Wq_90min": 97.55983989203452,
+      "Wq_210min": 116.71500813673065
+    },
+    "fev2019_c9": {
+      "Wq_30min": 18.433656617421917,
+      "Wq_90min": 25.849262843243604,
+      "Wq_210min": 26.75837417639111
+    },
+    "dez2017_c9": {
+      "Wq_30min": 91.78301268944013,
+      "Wq_90min": 206.66162016987465,
+      "Wq_210min": 276.4886914829752
+    },
+    "dez2017_c10": {
+      "Wq_30min": 34.13421645205451,
+      "Wq_90min": 37.4091968916862,
+      "Wq_210min": 30.216062838354475
+    }
+  },
+  "E0_replicacoes": {
+    "piloto_n": 10,
+    "Wq_media": 77.17416242446329,
+    "Wq_dp": 46.24878552104759,
+    "meia_largura_n10": 33.08438811523747,
+    "precisao_relativa_alvo": 0.1,
+    "n_necessario": 184,
+    "n_adotado": 184
+  },
+  "c_atual": 8,
+  "meta": {
+    "Wq_max_s": 60.0,
+    "P_espera_gt_300_max": 0.05
+  },
+  "c_minimo_meta": {
+    "dez2017": 10,
+    "fev2019": 9
+  },
+  "comparacao_c_min": {
+    "dez2017": {
+      "c_menos_1": 9,
+      "c_min": 10,
+      "reducao_Wq_media_s": 158.63815661845973,
+      "ic95": 18.164315692369776
+    },
+    "fev2019": {
+      "c_menos_1": 8,
+      "c_min": 9,
+      "reducao_Wq_media_s": 71.74493029245768,
+      "ic95": 7.857438929748374
+    }
+  }
+}
+ c demanda         Wq   Wq_ic95  P_espera_gt_300  P_espera_gt_300_ic95  utilizacao  espera_p90  atende_meta
+ 8 fev2019  92.555891  8.515192         0.054933              0.016801    0.942836  206.391582        False
+ 8 dez2017 786.525535 31.965713         0.881542              0.020420    0.999769 1254.362704        False
+ 9 fev2019  20.810961  1.550140         0.000000              0.000000    0.838960   66.705170         True
+ 9 dez2017 194.083881 18.782588         0.227496              0.037258    0.977853  350.291631        False
+       resposta                     efeito  estimativa      ic95       p_valor  significativo
+             Wq                caixas (+1) -332.093292 15.395526  7.485374e-97           True
+             Wq         demanda (fev->dez)  433.621282 19.761378  4.335872e-98           True
+             Wq interacao caixas x demanda -260.348362 12.928653  6.429913e-92           True
+P_espera_gt_300                caixas (+1)   -0.354489  0.018935  9.187929e-87           True
+P_espera_gt_300         demanda (fev->dez)    0.527053  0.021130 1.792363e-107           True
+P_espera_gt_300 interacao caixas x demanda   -0.299557  0.023264  6.578140e-62           True
+     utilizacao                caixas (+1)   -0.062896  0.002537 4.999822e-107           True
+     utilizacao         demanda (fev->dez)    0.097913  0.003346 2.168366e-119           True
+     utilizacao interacao caixas x demanda    0.040980  0.002307  4.088695e-83           True
+demanda  c      rho          Wq   Wq_ic95  P_espera_gt_300  P_espera_gt_300_ic95  utilizacao  atende_meta
+fev2019  7 1.081679  579.063373 32.932696         0.756573              0.034247    0.998610        False
+fev2019  8 0.946469   92.555891  8.515192         0.054933              0.016801    0.942836        False
+fev2019  9 0.841306   20.810961  1.550140         0.000000              0.000000    0.838960         True
+fev2019 10 0.757176    7.450469  0.463967         0.000000              0.000000    0.754764         True
+fev2019 11 0.688341    3.102573  0.222077         0.000000              0.000000    0.685780         True
+fev2019 12 0.630980    1.405959  0.117813         0.000000              0.000000    0.629365         True
+dez2017  7 1.281161 1591.120918 34.162224         0.990372              0.003486    1.000000        False
+dez2017  8 1.121016  786.525535 31.965713         0.881542              0.020420    0.999769        False
+dez2017  9 0.996459  194.083881 18.782588         0.227496              0.037258    0.977853        False
+dez2017 10 0.896813   35.445724  2.529902         0.000593              0.000510    0.895771         True
+dez2017 11 0.815284   12.435254  0.820423         0.000000              0.000000    0.814710         True
+dez2017 12 0.747344    4.958466  0.318127         0.000000              0.000000    0.743755         True
+                           variante  c         Wq   Wq_ic95  P_espera_gt_300  atende_meta
+                   lognormal (base)  8  92.555891  8.515192         0.054933        False
+                   lognormal (base)  9  20.810961  1.550140         0.000000         True
+                        exponencial  8 120.832795 15.574161         0.107488        False
+                        exponencial  9  32.916194  3.040774         0.004323         True
+              lognormal, média -10%  8  25.926587  2.529001         0.002417         True
+              lognormal, média -10%  9   8.168241  0.506937         0.000000         True
+              lognormal, média +10%  8 376.592668 30.457636         0.529274        False
+              lognormal, média +10%  9  64.930977  5.925399         0.024471        False
+ aquecimento 0 min, demanda fev2019  8  84.226658  7.919854         0.044505        False
+ aquecimento 0 min, demanda fev2019  9  20.350656  1.532607         0.000000         True
+ aquecimento 0 min, demanda dez2017  9 160.388349 15.059549         0.168106        False
+ aquecimento 0 min, demanda dez2017 10  33.228392  2.518469         0.000570         True
+aquecimento 30 min, demanda fev2019  8  92.555891  8.515192         0.054933        False
+aquecimento 30 min, demanda fev2019  9  20.810961  1.550140         0.000000         True
+aquecimento 30 min, demanda dez2017  9 194.083881 18.782588         0.227496        False
+aquecimento 30 min, demanda dez2017 10  35.445724  2.529902         0.000593         True
+aquecimento 60 min, demanda fev2019  8  96.830834  8.898739         0.062849        False
+aquecimento 60 min, demanda fev2019  9  21.057246  1.472434         0.000000         True
+aquecimento 60 min, demanda dez2017  9 219.078791 22.806699         0.276991        False
+aquecimento 60 min, demanda dez2017 10  35.184314  2.538375         0.000507         True

@@ -1,0 +1,16 @@
+tempo,evento,caixa,fila_ou_espera,servico
+0,CHEGADA,,0,
+0,INICIO,0.0,0,5.0
+1,CHEGADA,,0,
+1,INICIO,1.0,0,5.0
+2,CHEGADA,,0,
+3,CHEGADA,,1,
+5,FIM,0.0,2,
+5,INICIO,0.0,3,5.0
+6,FIM,1.0,1,
+6,INICIO,1.0,3,5.0
+10,CHEGADA,,0,
+10,FIM,0.0,1,
+10,INICIO,0.0,0,5.0
+11,FIM,1.0,0,
+15,FIM,0.0,0,

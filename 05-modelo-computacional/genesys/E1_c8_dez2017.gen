@@ -1,0 +1,28 @@
+# Genesys Simulation Model
+# MS6 INE5425 - Zona de caixas com atendente de um supermercado (pico)
+# Gerado por gerar_modelos_genesys.py - NAO editar a mao; altere o script e gere novamente.
+# Cenario: E1 c=8 demanda dez2017 | c = 8 caixas | intervalo medio entre chegadas = 9.2059 s | atendimento LOGN(82.5593, 50.0911) s
+# Simulator, Model and Simulation infos
+0   Simulator  "GenESyS - GENeric and Expansible SYstem Simulator" versionNumber=260705
+0   ModelInfo  "Caixas Supermercado - E1 c=8 demanda dez2017" version="1.0" projectTitle="MS6 INE5425 - Caixas de supermercado" description="Fila unica FIFO, 8 caixas, chegadas Poisson, atendimento lognormal (dados POS Antczak e Weron 2019)" analystName="Ewaldo"
+0   ModelSimulation "" traceLevel=2 warmUpTimeTimeUnit=5 warmUpTime=1800.000000 replicationBaseTimeUnit=5 replicationLength=12600.000000 numberOfReplications=184 replicationLengthTimeUnit=5
+
+# Model Data Definitions
+134 EntityType "entitytype"
+135 Attribute  "Entity.ArrivalTime"
+136 Attribute  "Entity.Type"
+137 EntityType "Cliente"
+138 Attribute  "a_chegada"
+139 Resource   "Caixas" capacity=8
+140 Queue      "Fila_Caixas"
+141 Attribute  "Entity.TotalWaitTime"
+
+# Model Components
+150 Create     "Chegada_Clientes" entityType="Cliente" timeBetweenCreationsTimeUnit=5 nextId=151 timeBetweenCreations="EXPO(9.2059)"
+151 Assign     "Marca_Chegada" assignExpr[0]="TNOW" nextId=152 assignDest[0]="a_chegada"
+152 Seize      "Ocupa_Caixa" queueable="Fila_Caixas" nextId=153 requestSeizable[0]="Caixas"
+153 Record     "Registra_Espera" description="Tempo de espera na fila (s)" randomVariableName="Espera na fila" nextId=154 datasetName="Espera na fila" expressionName="Espera na fila" expression="TNOW - a_chegada"
+154 Record     "Registra_Espera_Maior_5min" description="Indicador de espera maior que 300 s (media = P(espera > 300 s))" randomVariableName="Espera maior que 5 min" nextId=155 datasetName="Espera maior que 5 min" expressionName="Espera maior que 5 min" expression="(TNOW - a_chegada) > 300"
+155 Delay      "Atendimento" delayExpressionTimeUnit=5 delayExpression="LOGN(82.5593, 50.0911)" nextId=156
+156 Release    "Libera_Caixa" nextId=157 requestSeizable[0]="Caixas"
+157 Dispose    "Saida" nexts=0
